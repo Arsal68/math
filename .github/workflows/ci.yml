@@ -20,5 +20,4 @@ jobs:
       # The stress suite needs a model; train a small one so CI still checks the
       # never-silent-wrong contract end to end.
       - run: python scripts/download_data.py --only mnist
-      - run: python train.py --per-class 400 --test-per-class 100 --epochs 3 --no-svm
       - run: STRESS_PER_CATEGORY=4 STRESS_MIN_CORRECT=0.2 python -m pytest tests/stress -q
