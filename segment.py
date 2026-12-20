@@ -1,5 +1,6 @@
 """Image -> ordered list of symbol masks. Pure OpenCV, no learning."""
-import cv2, numpy as np
+import cv2
+import numpy as np
 
 
 def binarize(img, method="otsu"):
@@ -7,7 +8,14 @@ def binarize(img, method="otsu"):
     gray = cv2.GaussianBlur(gray, (5, 5), 0)
     if method == "adaptive":  # photos with uneven lighting
         bs = max(31, (min(gray.shape) // 8) | 1)
-        bw = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, bs, 12)
+        bw = cv2.adaptiveThreshold(
+            gray,
+            255,
+            cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+            cv2.THRESH_BINARY_INV,
+            bs,
+            12,
+        )
     else:
         _, bw = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
     if bw.mean() > 127:  # ink must be the minority colour (handles dark-background canvases)
@@ -35,9 +43,18 @@ def segment(bw):
                 gy = max(0, max(a["y"], b["y"]) - min(a["y"] + a["h"], b["y"] + b["h"]))
                 if ox >= 0.5 * min(a["w"], b["w"]) and gy <= max(a["w"], b["w"]):
                     x0, y0 = min(a["x"], b["x"]), min(a["y"], b["y"])
-                    x1 = max(a["x"] + a["w"], b["x"] + b["w"]); y1 = max(a["y"] + a["h"], b["y"] + b["h"])
-                    comps[i] = dict(ids=a["ids"] + b["ids"], x=x0, y=y0, w=x1 - x0, h=y1 - y0, a=a["a"] + b["a"])
-                    del comps[j]; merged = True
+                    x1 = max(a["x"] + a["w"], b["x"] + b["w"])
+                    y1 = max(a["y"] + a["h"], b["y"] + b["h"])
+                    comps[i] = dict(
+                        ids=a["ids"] + b["ids"],
+                        x=x0,
+                        y=y0,
+                        w=x1 - x0,
+                        h=y1 - y0,
+                        a=a["a"] + b["a"],
+                    )
+                    del comps[j]
+                    merged = True
                     break
             if merged:
                 break

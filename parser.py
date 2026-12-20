@@ -13,7 +13,8 @@ def _tokens(symbols):
             num += s
         else:
             if num:
-                out.append(num); num = ""
+                out.append(num)
+                num = ""
             out.append(s)
     if num:
         out.append(num)

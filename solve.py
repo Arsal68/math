@@ -1,9 +1,12 @@
 """Full pipeline: image -> segmentation -> CNN -> expression -> answer."""
-import os, numpy as np
+import os
+
+import numpy as np
+
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
-from symbols import CLASSES, HERE, normalize_symbol
-from segment import binarize, segment
 from parser import ExprError, evaluate, fmt
+from segment import binarize, segment
+from symbols import CLASSES, HERE, normalize_symbol
 
 MODEL_PATH = os.path.join(HERE, "model", "math_cnn.keras")
 _model = None
@@ -25,7 +28,7 @@ def recognise(img, method="otsu", model=None):
     X = np.stack([normalize_symbol(p["mask"]) for p in parts])[..., None]
     P = (model or get_model()).predict(X, verbose=0)
     res = []
-    for p, pr in zip(parts, P):
+    for p, pr in zip(parts, P, strict=True):
         o = np.argsort(pr)[::-1]
         res.append(dict(box=p["box"], label=CLASSES[o[0]], conf=float(pr[o[0]]),
                         alt=CLASSES[o[1]], alt_conf=float(pr[o[1]]),
@@ -42,7 +45,8 @@ def decode(syms):
     except (ExprError, ZeroDivisionError):
         pass
     n = len(syms)
-    cost = lambda i, k: -np.log(syms[i]["top"][k][1] + 1e-9) + np.log(syms[i]["top"][0][1] + 1e-9)
+    def cost(i, k):
+        return -np.log(syms[i]["top"][k][1] + 1e-9) + np.log(syms[i]["top"][0][1] + 1e-9)
     singles = [(cost(i, k), ((i, k),)) for i in range(n) for k in (1, 2)]
     pairs = [(cost(i, k) + cost(j, m), ((i, k), (j, m))) for i in range(n) for j in range(i + 1, n)
              for k in (1, 2) for m in (1, 2)]
