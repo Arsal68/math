@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+data/mnist/
+data/hasy/
+data/emnist/
+data/crohme/
+data/collected/
+!data/collected/.gitkeep
+.venv/

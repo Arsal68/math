@@ -1,0 +1,12 @@
+data/mnist
+data/collected
+data/hasy
+data/emnist
+data/crohme
+results/*.png
+__pycache__
+*/__pycache__
+.pytest_cache
+.git
+.venv
+*.pyc

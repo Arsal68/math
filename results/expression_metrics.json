@@ -1,0 +1,560 @@
+{
+  "generated": "2026-12-20 15:43 UTC",
+  "calibration_temperature": 1.1514,
+  "symbols": {
+    "n": 6000,
+    "symbol_accuracy": 0.958,
+    "symbol_accuracy_ci95": [
+      0.9526,
+      0.9628
+    ],
+    "symbol_accuracy_math_only": 0.9689,
+    "reject_recall": 0.86,
+    "per_class": {
+      "0": {
+        "n": 300,
+        "accuracy": 0.9733,
+        "ci95": [
+          0.9483,
+          0.9864
+        ]
+      },
+      "1": {
+        "n": 300,
+        "accuracy": 0.95,
+        "ci95": [
+          0.9192,
+          0.9695
+        ]
+      },
+      "2": {
+        "n": 300,
+        "accuracy": 0.98,
+        "ci95": [
+          0.9571,
+          0.9908
+        ]
+      },
+      "3": {
+        "n": 300,
+        "accuracy": 0.97,
+        "ci95": [
+          0.944,
+          0.9841
+        ]
+      },
+      "4": {
+        "n": 300,
+        "accuracy": 0.9467,
+        "ci95": [
+          0.9151,
+          0.9669
+        ]
+      },
+      "5": {
+        "n": 300,
+        "accuracy": 0.9633,
+        "ci95": [
+          0.9355,
+          0.9794
+        ]
+      },
+      "6": {
+        "n": 300,
+        "accuracy": 0.9467,
+        "ci95": [
+          0.9151,
+          0.9669
+        ]
+      },
+      "7": {
+        "n": 300,
+        "accuracy": 0.9633,
+        "ci95": [
+          0.9355,
+          0.9794
+        ]
+      },
+      "8": {
+        "n": 300,
+        "accuracy": 0.9633,
+        "ci95": [
+          0.9355,
+          0.9794
+        ]
+      },
+      "9": {
+        "n": 300,
+        "accuracy": 0.9433,
+        "ci95": [
+          0.9111,
+          0.9643
+        ]
+      },
+      "+": {
+        "n": 300,
+        "accuracy": 0.9867,
+        "ci95": [
+          0.9662,
+          0.9948
+        ]
+      },
+      "-": {
+        "n": 300,
+        "accuracy": 0.9833,
+        "ci95": [
+          0.9616,
+          0.9929
+        ]
+      },
+      "*": {
+        "n": 300,
+        "accuracy": 0.97,
+        "ci95": [
+          0.944,
+          0.9841
+        ]
+      },
+      "/": {
+        "n": 300,
+        "accuracy": 0.9667,
+        "ci95": [
+          0.9397,
+          0.9818
+        ]
+      },
+      "(": {
+        "n": 300,
+        "accuracy": 0.9833,
+        "ci95": [
+          0.9616,
+          0.9929
+        ]
+      },
+      ")": {
+        "n": 300,
+        "accuracy": 0.9867,
+        "ci95": [
+          0.9662,
+          0.9948
+        ]
+      },
+      "=": {
+        "n": 300,
+        "accuracy": 0.9633,
+        "ci95": [
+          0.9355,
+          0.9794
+        ]
+      },
+      ".": {
+        "n": 300,
+        "accuracy": 1.0,
+        "ci95": [
+          0.9874,
+          1.0
+        ]
+      },
+      "?": {
+        "n": 600,
+        "accuracy": 0.86,
+        "ci95": [
+          0.8299,
+          0.8855
+        ]
+      }
+    },
+    "confusion_matrix_png": "results/confusion_matrix.png"
+  },
+  "synthetic_expressions": {
+    "n": 600,
+    "decimal_share": 0.25,
+    "expression_accuracy": {
+      "accuracy": 0.885,
+      "ci95": [
+        0.857,
+        0.9081
+      ]
+    },
+    "answer_accuracy": {
+      "accuracy": 0.885,
+      "ci95": [
+        0.857,
+        0.9081
+      ]
+    },
+    "expression_accuracy_without_grammar": {
+      "accuracy": 0.7317,
+      "ci95": [
+        0.6948,
+        0.7656
+      ]
+    },
+    "answer_accuracy_without_grammar": {
+      "accuracy": 0.7317,
+      "ci95": [
+        0.6948,
+        0.7656
+      ]
+    },
+    "silent_wrong_rate": {
+      "accuracy": 0.0183,
+      "ci95": [
+        0.0103,
+        0.0325
+      ]
+    },
+    "flagged_wrong_rate": {
+      "accuracy": 0.0967,
+      "ci95": [
+        0.0755,
+        0.1229
+      ]
+    },
+    "status_distribution": {
+      "uncertain": 0.3717,
+      "ok": 0.6267,
+      "rejected": 0.0017
+    },
+    "segmentation_count_errors": 0.0683,
+    "symbol_accuracy_when_segmented": 0.9725,
+    "example_failures": [
+      {
+        "truth": "4*38+63",
+        "pred": "44*38+63",
+        "status": "uncertain",
+        "answer": "1735",
+        "want": "215",
+        "warning": "A symbol may be missing: there is a wide gap after the second mark."
+      },
+      {
+        "truth": "9*10.5+64*15.9=",
+        "pred": "9*100.5+64*15.9=",
+        "status": "uncertain",
+        "answer": "1922.1",
+        "want": "1112.1",
+        "warning": "Not sure about 1 symbol(s): '.'. Tap one to correct it."
+      },
+      {
+        "truth": "(47-0.5)*2.9=",
+        "pred": "(47-0.5)*2.5=",
+        "status": "uncertain",
+        "answer": "116.25",
+        "want": "134.85",
+        "warning": "Not sure about 1 symbol(s): '5'. Tap one to correct it."
+      },
+      {
+        "truth": "1+9*97+1",
+        "pred": "1+9*87+1",
+        "status": "uncertain",
+        "answer": "785",
+        "want": "875",
+        "warning": "Another reading is almost as likely: 1+9*97+1 = 875."
+      },
+      {
+        "truth": "(47*58)-6",
+        "pred": "(47*58)-63",
+        "status": "uncertain",
+        "answer": "2663",
+        "want": "2720",
+        "warning": "Split one wide mark into 2 symbols."
+      },
+      {
+        "truth": "68/27.7",
+        "pred": "68/29.7",
+        "status": "uncertain",
+        "answer": "2.289562",
+        "want": "2.454874",
+        "warning": "Another reading is almost as likely: 68/27.7 = 2.454874."
+      },
+      {
+        "truth": "(19+70)/6",
+        "pred": "((9+70))6",
+        "status": "uncertain",
+        "answer": "474",
+        "want": "14.833333",
+        "warning": "Not sure about 2 symbol(s): '(', '/'. Tap one to correct it."
+      },
+      {
+        "truth": "92-9*35=",
+        "pred": "92-0*35=",
+        "status": "uncertain",
+        "answer": "92",
+        "want": "-223",
+        "warning": "Not sure about 1 symbol(s): '0'. Tap one to correct it."
+      },
+      {
+        "truth": "(6/99)+8.5=",
+        "pred": "(6/89)+8.5=",
+        "status": "uncertain",
+        "answer": "8.567416",
+        "want": "8.560606",
+        "warning": "Another reading is almost as likely: (6/49)+8.5= = 8.622449."
+      },
+      {
+        "truth": "(7/1)*10.2",
+        "pred": "(7/1)*15.2",
+        "status": "uncertain",
+        "answer": "106.4",
+        "want": "71.4",
+        "warning": "Not sure about 1 symbol(s): '1'. Tap one to correct it."
+      },
+      {
+        "truth": "82-6/2",
+        "pred": "8.2-612",
+        "status": "uncertain",
+        "answer": "-603.8",
+        "want": "79",
+        "warning": "Not sure about 1 symbol(s): '1'. Tap one to correct it."
+      },
+      {
+        "truth": "31-(30-57)*9=",
+        "pred": "3/-(30-27)*9=",
+        "status": "uncertain",
+        "answer": "-9",
+        "want": "274",
+        "warning": "A symbol may be missing: there is a wide gap after the second mark."
+      },
+      {
+        "truth": "48*23.4=",
+        "pred": "48*73.4=",
+        "status": "uncertain",
+        "answer": "3523.2",
+        "want": "1123.2",
+        "warning": "Another reading is almost as likely: 48*33.4= = 1603.2."
+      },
+      {
+        "truth": "92/(23/23.4)=",
+        "pred": "32/(23/23.4)=",
+        "status": "uncertain",
+        "answer": "32.556522",
+        "want": "93.6",
+        "warning": "Not sure about 1 symbol(s): '3'. Tap one to correct it."
+      },
+      {
+        "truth": "5/(16.1*19.8)=",
+        "pred": "5/116.1*19.8-1=",
+        "status": "uncertain",
+        "answer": "-0.147287",
+        "want": "0.015685",
+        "warning": "A symbol may be missing: there is a wide gap after the 13th mark."
+      },
+      {
+        "truth": "9-0.6*15.5",
+        "pred": "9.9-0.6*15.5",
+        "status": "uncertain",
+        "answer": "0.6",
+        "want": "-0.3",
+        "warning": "Not sure about 3 symbol(s): '.', '-', '?'. Tap one to correct it."
+      },
+      {
+        "truth": "21.6/(3*94)",
+        "pred": "2/.6/(3*94)",
+        "status": "uncertain",
+        "answer": "0.01182",
+        "want": "0.076596",
+        "warning": "Another reading is almost as likely: 21.6/(3*94) = 0.076596."
+      },
+      {
+        "truth": "1-66+7-9",
+        "pred": "1-46+7-9",
+        "status": "uncertain",
+        "answer": "-47",
+        "want": "-67",
+        "warning": "Another reading is almost as likely: 1-66+7-9 = -67."
+      },
+      {
+        "truth": "28.3/7-98-6",
+        "pred": "23.3/7-98-6",
+        "status": "uncertain",
+        "answer": "-100.671429",
+        "want": "-99.957143",
+        "warning": "Not sure about 1 symbol(s): '3'. Tap one to correct it."
+      },
+      {
+        "truth": "13+5/4",
+        "pred": "(3+5)4",
+        "status": "uncertain",
+        "answer": "32",
+        "want": "14.25",
+        "warning": "Not sure about 1 symbol(s): '/'. Tap one to correct it."
+      }
+    ]
+  },
+  "junk": {
+    "n": 150,
+    "rejection_rate": 0.7733,
+    "rejection_ci95": [
+      0.7,
+      0.833
+    ],
+    "answered_confidently": 0,
+    "by_kind": {
+      "blank": {
+        "refused": 33,
+        "answered_with_warning": 0,
+        "answered_ok": 0
+      },
+      "noise": {
+        "refused": 32,
+        "answered_with_warning": 0,
+        "answered_ok": 0
+      },
+      "scribble": {
+        "refused": 15,
+        "answered_with_warning": 7,
+        "answered_ok": 0
+      },
+      "smudges": {
+        "refused": 22,
+        "answered_with_warning": 8,
+        "answered_ok": 0
+      },
+      "words": {
+        "refused": 14,
+        "answered_with_warning": 19,
+        "answered_ok": 0
+      }
+    }
+  },
+  "stress": {
+    "n": 283,
+    "by_category": {
+      "touching": {
+        "n": 25,
+        "correct": 5,
+        "flagged": 19,
+        "silent_wrong": 1,
+        "correct_rate": 0.2,
+        "silent_wrong_rate": 0.04
+      },
+      "overlapping": {
+        "n": 25,
+        "correct": 1,
+        "flagged": 24,
+        "silent_wrong": 0,
+        "correct_rate": 0.04,
+        "silent_wrong_rate": 0.0
+      },
+      "rotation": {
+        "n": 25,
+        "correct": 22,
+        "flagged": 2,
+        "silent_wrong": 1,
+        "correct_rate": 0.88,
+        "silent_wrong_rate": 0.04
+      },
+      "thick_pen": {
+        "n": 25,
+        "correct": 23,
+        "flagged": 2,
+        "silent_wrong": 0,
+        "correct_rate": 0.92,
+        "silent_wrong_rate": 0.0
+      },
+      "thin_pen": {
+        "n": 25,
+        "correct": 11,
+        "flagged": 12,
+        "silent_wrong": 2,
+        "correct_rate": 0.44,
+        "silent_wrong_rate": 0.08
+      },
+      "uneven_lighting": {
+        "n": 25,
+        "correct": 23,
+        "flagged": 2,
+        "silent_wrong": 0,
+        "correct_rate": 0.92,
+        "silent_wrong_rate": 0.0
+      },
+      "shadow": {
+        "n": 25,
+        "correct": 23,
+        "flagged": 2,
+        "silent_wrong": 0,
+        "correct_rate": 0.92,
+        "silent_wrong_rate": 0.0
+      },
+      "noise": {
+        "n": 25,
+        "correct": 23,
+        "flagged": 2,
+        "silent_wrong": 0,
+        "correct_rate": 0.92,
+        "silent_wrong_rate": 0.0
+      },
+      "blank": {
+        "n": 8,
+        "correct": 8,
+        "flagged": 0,
+        "silent_wrong": 0,
+        "correct_rate": 1.0,
+        "silent_wrong_rate": 0.0
+      },
+      "decimals": {
+        "n": 25,
+        "correct": 22,
+        "flagged": 3,
+        "silent_wrong": 0,
+        "correct_rate": 0.88,
+        "silent_wrong_rate": 0.0
+      },
+      "unusual_fonts": {
+        "n": 25,
+        "correct": 18,
+        "flagged": 6,
+        "silent_wrong": 1,
+        "correct_rate": 0.72,
+        "silent_wrong_rate": 0.04
+      },
+      "not_maths": {
+        "n": 25,
+        "correct": 18,
+        "flagged": 7,
+        "silent_wrong": 0,
+        "correct_rate": 0.72,
+        "silent_wrong_rate": 0.0
+      }
+    },
+    "overall_correct_rate": 0.6961,
+    "silent_wrong_rate": 0.0177,
+    "silent_wrong_ci95": [
+      0.0076,
+      0.0407
+    ],
+    "examples": [
+      {
+        "category": "touching",
+        "truth": "6+29/8",
+        "pred": "629/8",
+        "answer": "78.625"
+      },
+      {
+        "category": "rotation",
+        "truth": "37/7/48",
+        "pred": "37/7/43",
+        "answer": "0.122924"
+      },
+      {
+        "category": "thin_pen",
+        "truth": "81*7",
+        "pred": "817",
+        "answer": "817"
+      },
+      {
+        "category": "thin_pen",
+        "truth": "4*74",
+        "pred": "474",
+        "answer": "474"
+      },
+      {
+        "category": "unusual_fonts",
+        "truth": "97*45",
+        "pred": "97+45",
+        "answer": "142"
+      }
+    ]
+  },
+  "seconds": 120
+}

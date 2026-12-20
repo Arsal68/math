@@ -1,0 +1,268 @@
+{
+  "model": {
+    "params": 109603,
+    "inputs": "28x28x2 image + 9 geometry",
+    "classes": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "+",
+      "-",
+      "*",
+      "/",
+      "(",
+      ")",
+      "=",
+      ".",
+      "?"
+    ]
+  },
+  "data": {
+    "digits": "MNIST, real handwriting, writer-disjoint train/test",
+    "operators": "procedurally drawn -- NOT real handwriting",
+    "line_rendered_crops_per_class": 1200,
+    "extra_real_symbols": {},
+    "datasets": {
+      "mnist": "ok",
+      "hasy": "unavailable",
+      "emnist": "unavailable",
+      "crohme": "unavailable"
+    }
+  },
+  "test_samples": 10000,
+  "cnn_symbol_accuracy": 0.9564,
+  "cnn_symbol_accuracy_math_only": 0.967,
+  "reject_class_recall": 0.861,
+  "hog_svm_symbol_accuracy": 0.9022,
+  "calibration": {
+    "temperature": 1.1514,
+    "ece_validation_before": 0.0072,
+    "ece_validation_after": 0.0046,
+    "ece_test_after": 0.0031
+  },
+  "per_class": {
+    "0": {
+      "n": 500,
+      "accuracy": 0.972,
+      "ci95": [
+        0.9536,
+        0.9832
+      ]
+    },
+    "1": {
+      "n": 500,
+      "accuracy": 0.95,
+      "ci95": [
+        0.9272,
+        0.9659
+      ]
+    },
+    "2": {
+      "n": 500,
+      "accuracy": 0.96,
+      "ci95": [
+        0.939,
+        0.974
+      ]
+    },
+    "3": {
+      "n": 500,
+      "accuracy": 0.974,
+      "ci95": [
+        0.956,
+        0.9847
+      ]
+    },
+    "4": {
+      "n": 500,
+      "accuracy": 0.954,
+      "ci95": [
+        0.9319,
+        0.9692
+      ]
+    },
+    "5": {
+      "n": 500,
+      "accuracy": 0.96,
+      "ci95": [
+        0.939,
+        0.974
+      ]
+    },
+    "6": {
+      "n": 500,
+      "accuracy": 0.978,
+      "ci95": [
+        0.961,
+        0.9877
+      ]
+    },
+    "7": {
+      "n": 500,
+      "accuracy": 0.954,
+      "ci95": [
+        0.9319,
+        0.9692
+      ]
+    },
+    "8": {
+      "n": 500,
+      "accuracy": 0.942,
+      "ci95": [
+        0.9179,
+        0.9593
+      ]
+    },
+    "9": {
+      "n": 500,
+      "accuracy": 0.934,
+      "ci95": [
+        0.9088,
+        0.9526
+      ]
+    },
+    "+": {
+      "n": 500,
+      "accuracy": 0.976,
+      "ci95": [
+        0.9585,
+        0.9862
+      ]
+    },
+    "-": {
+      "n": 500,
+      "accuracy": 0.988,
+      "ci95": [
+        0.9741,
+        0.9945
+      ]
+    },
+    "*": {
+      "n": 500,
+      "accuracy": 0.976,
+      "ci95": [
+        0.9585,
+        0.9862
+      ]
+    },
+    "/": {
+      "n": 500,
+      "accuracy": 0.954,
+      "ci95": [
+        0.9319,
+        0.9692
+      ]
+    },
+    "(": {
+      "n": 500,
+      "accuracy": 0.994,
+      "ci95": [
+        0.9825,
+        0.998
+      ]
+    },
+    ")": {
+      "n": 500,
+      "accuracy": 0.988,
+      "ci95": [
+        0.9741,
+        0.9945
+      ]
+    },
+    "=": {
+      "n": 500,
+      "accuracy": 0.958,
+      "ci95": [
+        0.9366,
+        0.9724
+      ]
+    },
+    ".": {
+      "n": 500,
+      "accuracy": 0.994,
+      "ci95": [
+        0.9825,
+        0.998
+      ]
+    },
+    "?": {
+      "n": 1000,
+      "accuracy": 0.861,
+      "ci95": [
+        0.8382,
+        0.8811
+      ]
+    }
+  },
+  "top_confusions": [
+    {
+      "n": 25,
+      "true": "?",
+      "pred": "-"
+    },
+    {
+      "n": 17,
+      "true": "=",
+      "pred": "-"
+    },
+    {
+      "n": 15,
+      "true": "/",
+      "pred": "1"
+    },
+    {
+      "n": 14,
+      "true": "?",
+      "pred": "2"
+    },
+    {
+      "n": 13,
+      "true": "?",
+      "pred": "."
+    },
+    {
+      "n": 13,
+      "true": "1",
+      "pred": "/"
+    },
+    {
+      "n": 10,
+      "true": "4",
+      "pred": "9"
+    },
+    {
+      "n": 9,
+      "true": "?",
+      "pred": "5"
+    },
+    {
+      "n": 9,
+      "true": "?",
+      "pred": "1"
+    },
+    {
+      "n": 9,
+      "true": "7",
+      "pred": "9"
+    },
+    {
+      "n": 8,
+      "true": "?",
+      "pred": "="
+    },
+    {
+      "n": 8,
+      "true": "?",
+      "pred": "9"
+    }
+  ],
+  "confusion_matrix_png": "results/confusion_matrix.png",
+  "seconds": 769
+}

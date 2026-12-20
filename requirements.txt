@@ -1,0 +1,19 @@
+# Runtime dependencies, pinned to the exact versions this project was built and
+# measured with (W9: the original file was unpinned, so a fresh install could
+# silently behave differently).
+#
+# Tested on Python 3.13; 3.11 and 3.12 should work too.
+# Install:  pip install -r requirements.txt
+#
+# TensorFlow is the heavy one. The CPU build is deliberate: the model is small
+# and runs comfortably on a laptop, and the GPU build pulls in ~3 GB of CUDA.
+tensorflow-cpu==2.22.0
+keras==3.16.0
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+scikit-learn==1.9.1          # HOG+SVM baseline only
+scipy==1.18.1
+matplotlib==3.11.2           # confusion-matrix image
+Flask==3.1.3
+Werkzeug==3.1.9
+waitress==3.0.2              # production server: python app.py --serve

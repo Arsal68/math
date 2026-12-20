@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwritten math solver</title>
+<style>
+:root{--paper:#EEF2F0;--grid:#D3DCD8;--ink:#14213D;--teal:#0B7A75;--amber:#B86E00;--err:#B3261E;--mute:#52606D;--ok:#0B7A75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+h1{font:600 clamp(1.7rem,4vw,2.4rem)/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px}
+.lede{margin:0 0 20px;color:var(--mute);max-width:62ch}
+.board{position:relative;border:2px solid var(--ink);border-radius:4px;background-color:#F8FAF9;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:30px 30px;touch-action:none}
+.board canvas{display:block;width:100%;height:auto}
+#boxes{position:absolute;inset:0;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,label.btn,select{font:inherit;padding:9px 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+button.go{background:var(--ink);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,label.btn:focus-within,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt{color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer}
+#out{min-height:160px;border-top:2px solid var(--ink);padding-top:14px}
+.line{font:600 clamp(1.5rem,5vw,2.5rem)/1.2 Georgia,serif;overflow-wrap:anywhere;margin:0}
+.banner{display:flex;gap:10px;align-items:flex-start;border-left:6px solid var(--ok);background:#fff;padding:10px 14px;border-radius:4px;margin:0 0 12px}
+.banner.uncertain{border-color:var(--amber)}.banner.rejected{border-color:var(--err)}
+.banner b{display:block}
+.banner ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:.92rem}
+.err{color:var(--err);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:2px solid var(--teal);border-radius:4px;padding:2px 10px;background:#fff;text-align:center;min-width:56px;cursor:pointer;font:inherit;color:inherit}
+.chip b{font:600 1.3rem Georgia,serif;display:block}.chip span{display:block;font-size:.78rem;color:var(--mute)}
+.chip.low{border-color:var(--amber)}.chip.low span{color:var(--amber);font-weight:600}
+.chip.fixed{border-color:var(--ink);background:#E6EEF6}
+.alts{margin-top:10px;color:var(--mute);font-size:.92rem}
+.alts code{background:#fff;padding:1px 5px;border-radius:3px}
+.hint{color:var(--mute);margin:.4rem 0 0}
+dialog{border:2px solid var(--ink);border-radius:6px;padding:16px;max-width:320px}
+dialog h2{margin:0 0 10px;font:600 1.1rem system-ui}
+.picker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.picker button{padding:8px 0;font:600 1.1rem Georgia,serif}
+.meter{height:6px;background:#DDE4E1;border-radius:3px;overflow:hidden;margin-top:6px;max-width:320px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.meter.low i{background:var(--amber)}
+</style></head><body><main>
+<h1>Handwritten math solver</h1>
+<p class="lede">Write a sum with a mouse, finger or pen. Use <code>/</code> for division, <code>x</code> or <code>*</code>
+for multiplication, and a dot for decimals. If a symbol is read wrongly, tap it and pick the right one.</p>
+
+<div class="board" id="board">
+ <canvas id="ink" width="1200" height="360" aria-label="Drawing area"></canvas>
+ <canvas id="boxes" width="1200" height="360"></canvas>
+</div>
+
+<div class="row">
+ <button class="go" id="solve">Solve</button>
+ <button id="clear">Clear</button>
+ <label class="btn">Upload photo<input id="file" type="file" accept="image/*" hidden></label>
+ <select id="method" aria-label="Image handling">
+  <option value="auto" selected>Lighting: automatic</option>
+  <option value="otsu">Force plain threshold</option>
+  <option value="adaptive">Force uneven-light mode</option>
+ </select>
+ <label class="opt"><input type="checkbox" id="share"> Share my corrections to improve the model</label>
+</div>
+
+<div id="out" aria-live="polite"><p class="hint">Write an expression such as 12+(3*4), then press Solve.</p></div>
+</main>
+
+<dialog id="picker"><h2>What should this symbol be?</h2><div class="picker" id="pickerGrid"></div>
+<div class="row"><button id="pickerCancel">Cancel</button></div></dialog>
+
+<script>
+const SYMS = ['0','1','2','3','4','5','6','7','8','9','+','-','*','/','(',')','=','.'];
+const ink=document.getElementById('ink'), box=document.getElementById('boxes');
+const ctx=ink.getContext('2d'), bx=box.getContext('2d'), out=document.getElementById('out');
+const picker=document.getElementById('picker'), grid=document.getElementById('pickerGrid');
+ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=12; ctx.strokeStyle='#000';
+let down=false, last=null, has=false, current=null, fixes={};
+
+const pos=e=>{const r=ink.getBoundingClientRect();return[(e.clientX-r.left)*ink.width/r.width,(e.clientY-r.top)*ink.height/r.height]};
+ink.addEventListener('pointerdown',e=>{down=true;last=pos(e);ink.setPointerCapture(e.pointerId);bx.clearRect(0,0,box.width,box.height);dot(last)});
+ink.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p;has=true});
+['pointerup','pointercancel'].forEach(t=>ink.addEventListener(t,()=>down=false));
+function dot(p){ctx.beginPath();ctx.arc(p[0],p[1],6,0,7);ctx.fill();has=true}
+
+const resetMsg='<p class="hint">Write an expression such as 12+(3*4), then press Solve.</p>';
+document.getElementById('clear').onclick=()=>{ctx.clearRect(0,0,ink.width,ink.height);bx.clearRect(0,0,box.width,box.height);has=false;current=null;fixes={};out.innerHTML=resetMsg};
+
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();
+ im.onload=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,ink.width,ink.height);
+  const s=Math.min(ink.width/im.width,ink.height/im.height),w=im.width*s,h=im.height*s;
+  ctx.drawImage(im,(ink.width-w)/2,(ink.height-h)/2,w,h);ctx.fillStyle='#000';has=true};
+ im.src=URL.createObjectURL(f)};
+
+function flatten(){const c=document.createElement('canvas');c.width=ink.width;c.height=ink.height;
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(ink,0,0);return c}
+
+document.getElementById('solve').onclick=async()=>{
+ if(!has){out.innerHTML='<p class="err">Nothing to solve yet. Write an expression first.</p>';return}
+ fixes={}; out.innerHTML='<p class="hint">Reading your handwriting&hellip;</p>';
+ try{
+  const r=await fetch('/solve',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({image:flatten().toDataURL('image/png'),method:document.getElementById('method').value})});
+  const d=await r.json();
+  if(!r.ok){out.innerHTML=`<p class="err">${esc(d.error||'Something went wrong.')}</p>`;return}
+  current=d; show(d);
+ }catch(e){out.innerHTML='<p class="err">Could not reach the solver. Check that app.py is running.</p>'}};
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function show(d){
+ bx.clearRect(0,0,box.width,box.height); bx.lineWidth=3; bx.font='600 22px Georgia';
+ const tone={ok:'#0B7A75',uncertain:'#B86E00',rejected:'#B3261E'}[d.status]||'#52606D';
+ (d.symbols||[]).forEach(s=>{const[x,y,w,h]=s.box;
+  bx.strokeStyle=bx.fillStyle=(s.conf<0.6?'#B86E00':tone);
+  bx.strokeRect(x-4,y-4,w+8,h+8); bx.fillText(s.label,x,Math.max(20,y-10))});
+
+ const head={ok:'Looks clear',uncertain:'Please check this',rejected:'Could not read this'}[d.status]||'';
+ const warn=(d.warnings||[]).map(w=>`<li>${esc(w)}</li>`).join('');
+ const banner=`<div class="banner ${d.status}"><div><b>${esc(head)}</b>
+   ${d.status==='ok'?'All symbols were read confidently.':''}
+   ${warn?`<ul>${warn}</ul>`:''}</div></div>`;
+
+ const chips=(d.symbols||[]).map((s,i)=>{
+   const fixed=fixes[i]!==undefined, label=fixed?fixes[i]:s.label;
+   const pct=fixed?100:Math.round(s.conf*100);
+   return `<button class="chip ${fixed?'fixed':(s.conf<0.6?'low':'')}" data-i="${i}"
+     title="Tap to correct. Also possible: ${esc(s.alt)}" aria-label="Symbol ${i+1}: ${esc(label)}, ${pct} percent confident. Tap to correct.">
+     <b>${esc(label)}</b><span>${pct}%</span></button>`}).join('');
+
+ const alts=(d.candidates||[]).slice(1).filter(c=>c.answer!==d.answer)
+   .map(c=>`<code>${esc(c.expression)} = ${esc(c.answer)}</code>`).join(' or ');
+ const altLine=alts?`<p class="alts">Other possible readings: ${alts}</p>`:'';
+ const conf=Math.round((d.confidence||0)*100);
+ const meter=d.answer!==null?`<div class="meter ${conf<60?'low':''}" title="Overall confidence">
+    <i style="width:${conf}%"></i></div><p class="hint">Overall confidence ${conf}%.</p>`:'';
+
+ out.innerHTML = banner + (d.answer!==null
+   ? `<p class="line">${esc(d.expression)} = ${esc(d.answer)}</p>${meter}<div class="chips">${chips}</div>${altLine}
+      <p class="hint">Tap any symbol to correct it; the answer updates straight away.</p>`
+   : `<p class="line">${esc(d.expression||'Nothing recognised')}</p>
+      <p class="err">${esc(d.error||'No reading found')}</p><div class="chips">${chips}</div>`);
+
+ out.querySelectorAll('.chip').forEach(b=>b.onclick=()=>openPicker(+b.dataset.i));
+}
+
+function openPicker(i){
+ grid.innerHTML = SYMS.map(s=>`<button data-s="${esc(s)}">${esc(s)}</button>`).join('');
+ grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{picker.close();correct(i,b.dataset.s)});
+ picker.showModal();
+}
+document.getElementById('pickerCancel').onclick=()=>picker.close();
+
+async function correct(i,label){
+ if(!current) return;
+ fixes[i]=label;
+ const payload={symbols:(current.symbols||[]).map(s=>s.top),corrections:{}};
+ Object.entries(fixes).forEach(([k,v])=>payload.corrections[k]=v);
+ try{
+  const r=await fetch('/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const d=await r.json();
+  if(r.ok){ d.symbols=(current.symbols||[]).map((s,n)=>Object.assign({},s,fixes[n]!==undefined?{label:fixes[n],conf:1}:{}));
+            current=Object.assign({},current,{expression:d.expression,answer:d.answer,status:d.status,
+                                              warnings:d.warnings,confidence:d.confidence,candidates:d.candidates,
+                                              error:d.error,symbols:d.symbols});
+            show(current); }
+ }catch(e){/* keep the previous reading on screen */}
+ if(document.getElementById('share').checked) sendFeedback(i,label);
+}
+
+function sendFeedback(i,label){
+ const s=(current.symbols||[])[i]; if(!s) return;
+ const [x,y,w,h]=s.box, pad=6;
+ const c=document.createElement('canvas'); c.width=w+2*pad; c.height=h+2*pad;
+ const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height);
+ g.drawImage(flatten(), x-pad, y-pad, c.width, c.height, 0, 0, c.width, c.height);
+ fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({image:c.toDataURL('image/png'),label})}).catch(()=>{});
+}
+</script></body></html>

@@ -1,0 +1,6 @@
+{
+  "temperature": 1.1514,
+  "ece_before": 0.0072,
+  "ece_after": 0.0046,
+  "fitted_on": "validation split (12% of training data)"
+}
