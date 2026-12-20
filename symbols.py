@@ -1,6 +1,10 @@
 """Symbol data: MNIST digits + procedurally drawn operators, and shared normalisation."""
-import gzip, os, urllib.request
-import cv2, numpy as np
+import gzip
+import os
+import urllib.request
+
+import cv2
+import numpy as np
 
 CLASSES = list("0123456789") + ["+", "-", "*", "/", "(", ")", "="]
 C2I = {c: i for i, c in enumerate(CLASSES)}
@@ -77,7 +81,10 @@ def make_symbol(cls, rng, S=None):
     img = np.zeros((N, N), np.uint8)
     th = int(max(2, rng.uniform(0.06, 0.16) * S))
     strokes = []
-    u = lambda a, b: rng.uniform(a, b)
+
+    def u(a, b):
+        return rng.uniform(a, b)
+
     if cls == "+":
         a, b = u(.65, 1) * h, u(.65, 1) * h
         strokes = [_curve((cx - a, cy + u(-4, 4)), (cx + a, cy + u(-4, 4)), rng),
@@ -118,7 +125,11 @@ def degrade(mask, rng):
     ys, xs = np.nonzero(mask)
     mask = mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     s = rng.uniform(35, 130) / max(mask.shape)
-    m = cv2.resize(mask, (max(2, round(mask.shape[1] * s)), max(2, round(mask.shape[0] * s))), interpolation=cv2.INTER_AREA)
+    m = cv2.resize(
+        mask,
+        (max(2, round(mask.shape[1] * s)), max(2, round(mask.shape[0] * s))),
+        interpolation=cv2.INTER_AREA,
+    )
     img = 255 - cv2.copyMakeBorder(m, 6, 6, 6, 6, cv2.BORDER_CONSTANT, value=0)
     img = cv2.GaussianBlur(img, (0, 0), rng.uniform(.4, 1.4)).astype(np.float32)
     img = np.clip(img + rng.normal(0, 4, img.shape), 0, 255).astype(np.uint8)
@@ -131,10 +142,13 @@ def build_dataset(xs, ys, n_digits, n_per_op, seed):
     idx = rng.choice(len(xs), n_digits, replace=False)
     X, y = [], []
     for i in idx:
-        X.append(normalize_symbol(degrade(vary_thickness(xs[i], rng), rng))); y.append(int(ys[i]))
+        X.append(normalize_symbol(degrade(vary_thickness(xs[i], rng), rng)))
+        y.append(int(ys[i]))
     for c in OPS:
         for _ in range(n_per_op):
-            X.append(normalize_symbol(degrade(make_symbol(c, rng), rng))); y.append(C2I[c])
-    X = np.array(X, np.float32)[..., None]; y = np.array(y)
+            X.append(normalize_symbol(degrade(make_symbol(c, rng), rng)))
+            y.append(C2I[c])
+    X = np.array(X, np.float32)[..., None]
+    y = np.array(y)
     p = rng.permutation(len(y))
     return X[p], y[p]

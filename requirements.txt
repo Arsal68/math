@@ -9,10 +9,10 @@
 # and runs comfortably on a laptop, and the GPU build pulls in ~3 GB of CUDA.
 tensorflow-cpu==2.22.0
 keras==3.16.0
-numpy==2.5.3
+numpy==2.4.6
 opencv-python-headless==5.0.0.93
 scikit-learn==1.9.1          # HOG+SVM baseline only
-scipy==1.18.1
+scipy==1.17.1
 matplotlib==3.11.2           # confusion-matrix image
 Flask==3.1.3
 Werkzeug==3.1.9
